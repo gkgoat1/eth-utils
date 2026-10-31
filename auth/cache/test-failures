@@ -1,0 +1,1 @@
+{"version":1,"failures":[{"contract":"test/AuthToken.t.sol:AuthTokenTest","test":"test_cancel_is_permanent"}]}
