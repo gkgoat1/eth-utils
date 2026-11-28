@@ -1,0 +1,14 @@
+/Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/deps/serde-388b022270679da3.d: /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/build/serde-a88a5dbac8ad6c43/out/private.rs
+
+/Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/deps/libserde-388b022270679da3.rlib: /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/build/serde-a88a5dbac8ad6c43/out/private.rs
+
+/Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/deps/libserde-388b022270679da3.rmeta: /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/build/serde-a88a5dbac8ad6c43/out/private.rs
+
+/Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/Users/grahamkelly/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/build/serde-a88a5dbac8ad6c43/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/grahamkelly/Code/firestorm/eth/utils/launch/rust/target/debug/build/serde-a88a5dbac8ad6c43/out
