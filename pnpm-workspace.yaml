@@ -28,7 +28,6 @@ trustPolicyExclude:
   - "@noble/ed25519@1.7.5"
   - "@noble/secp256k1@1.7.2"
   - "@railgun-community/waku-broadcaster-client-web@10.0.1"
-  - "undici-types@6.19.8"
 
 allowBuilds:
   '@railgun-community/waku-broadcaster-client-web': true
@@ -45,3 +44,6 @@ allowBuilds:
 
 overrides:
   "@mythdao/flow-encoding": "workspace:*"
+  # undici-types 6.19.8 (via @types/node@22.7.5 -> ethers) lost provenance
+  # when published; 6.19.2 is attested and inside the parent's ~6.19.2 range.
+  "@types/node@22.7.5>undici-types": "6.19.2"

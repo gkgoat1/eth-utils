@@ -6,6 +6,7 @@ settings:
 
 overrides:
   '@mythdao/flow-encoding': workspace:*
+  '@types/node@22.7.5>undici-types': 6.19.2
 
 importers:
 
@@ -3357,8 +3358,8 @@ packages:
   ultron@1.1.1:
     resolution: {integrity: sha512-UIEXBNeYmKptWH6z8ZnqTeS8fV74zG0/eRU9VGkpzz+LIJNs8W/zM/L+7ctCkRrgbNnnR0xxw4bKOr0cW0N0Og==}
 
-  undici-types@6.19.8:
-    resolution: {integrity: sha512-ve2KP6f/JnbPBFyobGHuerC9g1FYGn/F8n1LWTwNxCEzd6IfqTwUQcNXgEtmmQ6DlRrC1hrSrBnCZPokRrDHjw==}
+  undici-types@6.19.2:
+    resolution: {integrity: sha512-jvI+p8VJnrOIQ8AU4PyB1ytW68EyrLnI2xvCO3e5umm3nmhNjpugMD1wo+X994PyvUT9dWS/k3vO1wwRIh730Q==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -5020,7 +5021,7 @@ snapshots:
 
   '@types/node@22.7.5':
     dependencies:
-      undici-types: 6.19.8
+      undici-types: 6.19.2
 
   '@types/node@26.6.12':
     dependencies:
@@ -7955,7 +7956,7 @@ snapshots:
 
   ultron@1.1.1: {}
 
-  undici-types@6.19.8: {}
+  undici-types@6.19.2: {}
 
   undici-types@8.9.0: {}
 
