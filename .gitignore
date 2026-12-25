@@ -15,3 +15,6 @@ Cargo.lock.bak
 
 # attest js test deps are resolved by a local symlink during development
 attest/js/node_modules
+
+# blobs js test deps are resolved by a local symlink during development
+blobs/js/node_modules

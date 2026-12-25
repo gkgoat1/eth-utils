@@ -11,6 +11,7 @@ packages:
   - messaging
   - batchcalls/js
   - attest/js
+  - blobs/js
 
 blockExoticSubdeps: false
 
