@@ -143,6 +143,14 @@ mod tests {
         );
     }
 
+    /// Cross-repo invariant with prawna's `prawna-blob` crate: the same
+    /// 4096-epoch * 32-slot horizon on both sides.
+    #[test]
+    fn da_horizon_matches_prawna() {
+        assert_eq!(BLOB_DA_HORIZON_BLOCKS, 131_072);
+        assert_eq!(BLOB_DA_HORIZON_BLOCKS, 4096 * 32);
+    }
+
     #[test]
     fn versioned_hash_is_version_byte_plus_sha256() {
         let mut c = [0u8; 48];
