@@ -52,11 +52,20 @@ pub enum Fault {
 impl Machine {
     /// A machine with `mem_size` zero-initialised bytes.
     pub fn new(mem_size: usize, entry: u64) -> Self {
-        Machine { regs: [0; 32], pc: entry, mem: alloc::vec![0u8; mem_size], entry }
+        Machine {
+            regs: [0; 32],
+            pc: entry,
+            mem: alloc::vec![0u8; mem_size],
+            entry,
+        }
     }
 
     pub fn reg(&self, i: usize) -> u64 {
-        if i == 0 { 0 } else { self.regs[i] }
+        if i == 0 {
+            0
+        } else {
+            self.regs[i]
+        }
     }
 
     fn set(&mut self, i: usize, v: u64) {
@@ -72,7 +81,12 @@ impl Machine {
     /// Load a little-endian u32 from `addr`.
     pub fn load_u32(&self, addr: u64) -> Result<u32, Fault> {
         let a = self.index(addr, 4)?;
-        Ok(u32::from_le_bytes([self.mem[a], self.mem[a + 1], self.mem[a + 2], self.mem[a + 3]]))
+        Ok(u32::from_le_bytes([
+            self.mem[a],
+            self.mem[a + 1],
+            self.mem[a + 2],
+            self.mem[a + 3],
+        ]))
     }
 
     /// Load a little-endian u64 from `addr`.
@@ -211,7 +225,11 @@ impl Machine {
                     7 => a >= b,
                     _ => return Err(Fault::Halt(Halt::Trap)),
                 };
-                self.pc = if take { self.pc.wrapping_add(imm_b) } else { self.pc + 4 };
+                self.pc = if take {
+                    self.pc.wrapping_add(imm_b)
+                } else {
+                    self.pc + 4
+                };
             }
             // LOAD
             0x03 => {
@@ -247,11 +265,11 @@ impl Machine {
                 let a = self.reg(rs1);
                 let sh = (insn >> 20) & 0x3f;
                 let v = match funct3 {
-                    0 => a.wrapping_add(imm_i),            // addi
-                    1 => a << (sh & 63),                   // slli
+                    0 => a.wrapping_add(imm_i),                // addi
+                    1 => a << (sh & 63),                       // slli
                     2 => ((a as i64) < (imm_i as i64)) as u64, // slti
-                    3 => (a < imm_i) as u64,               // sltiu (unsigned)
-                    4 => a ^ imm_i,                        // xori
+                    3 => (a < imm_i) as u64,                   // sltiu (unsigned)
+                    4 => a ^ imm_i,                            // xori
                     5 => {
                         if (insn >> 30) & 1 == 1 {
                             (a as i64 >> (sh & 63)) as u64 // srai
@@ -275,15 +293,18 @@ impl Machine {
                     // product: use u128/i128 here, never a shift by 64.
                     match funct3 {
                         0 => a.wrapping_mul(b), // mul
-                        1 => { // mulh (signed × signed)
+                        1 => {
+                            // mulh (signed × signed)
                             let p = (a as i64 as i128).wrapping_mul(b as i64 as i128);
                             (p >> 64) as u64
                         }
-                        2 => { // mulhsu (signed × unsigned)
+                        2 => {
+                            // mulhsu (signed × unsigned)
                             let p = (a as i64 as i128).wrapping_mul(b as u128 as i128);
                             (p >> 64) as u64
                         }
-                        3 => { // mulhu (unsigned × unsigned)
+                        3 => {
+                            // mulhu (unsigned × unsigned)
                             let p = (a as u128).wrapping_mul(b as u128);
                             (p >> 64) as u64
                         }
@@ -305,7 +326,8 @@ impl Machine {
                                 a / b
                             }
                         }
-                        6 => { // rem
+                        6 => {
+                            // rem
                             if b == 0 {
                                 a
                             } else if a == i64::MIN as u64 && b == u64::MAX {
@@ -394,7 +416,6 @@ impl Machine {
     }
 }
 
-
 /// A parsed ELF64 little-endian executable: the loadable segments and the entry
 /// point. Only the fields the emulator needs are decoded.
 pub struct Elf {
@@ -435,7 +456,10 @@ impl Elf {
             }
             segments.push((p_vaddr, bytes[p_offset..end].to_vec(), p_memsz));
         }
-        Some(Elf { entry: e_entry, segments })
+        Some(Elf {
+            entry: e_entry,
+            segments,
+        })
     }
 
     /// The highest byte address a segment reaches, for sizing machine memory.
@@ -559,14 +583,21 @@ mod tests {
             let b11 = (v >> 11) & 1;
             let b10_5 = (v >> 5) & 0x3f;
             let b4_1 = (v >> 1) & 0xf;
-            (0x63) | (funct3 << 12) | (rs1 << 15) | (rs2 << 20) | (b4_1 << 8) | (b10_5 << 25) | (b11 << 7) | (b12 << 31)
+            (0x63)
+                | (funct3 << 12)
+                | (rs1 << 15)
+                | (rs2 << 20)
+                | (b4_1 << 8)
+                | (b10_5 << 25)
+                | (b11 << 7)
+                | (b12 << 31)
         };
         let prog = [
             lui(1, 0xfffff),
-            addi(1, 1, -1),            // x1 = -1
-            branch(4, 1, 0, 8),        // blt x1, x0, +8
-            addi(10, 0, 1),            // skipped
-            addi(10, 0, 7),            // a0 = 7
+            addi(1, 1, -1),     // x1 = -1
+            branch(4, 1, 0, 8), // blt x1, x0, +8
+            addi(10, 0, 1),     // skipped
+            addi(10, 0, 7),     // a0 = 7
             addi(17, 0, 93),
             ecall(),
         ];

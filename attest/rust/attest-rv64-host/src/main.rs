@@ -8,9 +8,14 @@ use zkm_sdk::{include_elf, ProverClient, ZKMStdin};
 const ELF: &[u8] = include_elf!("attest-rv64-guest");
 
 fn main() {
-    let path = std::env::args().nth(1).expect("usage: attest-rv64-host <rv64.elf>");
+    let path = std::env::args()
+        .nth(1)
+        .expect("usage: attest-rv64-host <rv64.elf>");
     let bytes = std::fs::read(&path).expect("read ELF");
-    let fuel: u64 = 10_000_000;
+    let fuel: u64 = std::env::var("FUEL")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(10_000_000);
 
     let mut stdin = ZKMStdin::new();
     stdin.write(&fuel);
