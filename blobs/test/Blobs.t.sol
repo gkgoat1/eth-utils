@@ -96,6 +96,38 @@ contract BlobsTest is Test {
         assertEq(BlobLib.BLOB_DA_HORIZON_BLOCKS, uint256(4096 * 32));
     }
 
+    /// Blob DA is temporary: past the record's horizon a blob route is no longer
+    /// available. This is the same hard stop prawna's BlobGate enforces with
+    /// maxAge (half the window) consumer-side.
+    function testAvailabilityEndsAtTheHorizon() public {
+        _cacheIds();
+        bytes32 vh = bytes32(uint256(0xfeed));
+        _setBlob(0, vh);
+        bytes32 id = registry.publish(KZG_ID, vh, 0, "");
+        assertTrue(registry.isAvailable(id), "available at publish");
+
+        // one block past availableUntil: the blob is pruned, so viaBlob is false
+        DataRegistry.Record memory r = registry.recordOf(id);
+        vm.roll(uint256(r.availableUntil) + 1);
+        (bool avail, bool viaBlob,, bool viaArchive) = registry.availabilityOf(id);
+        assertFalse(avail, "not available past the horizon");
+        assertFalse(viaBlob);
+        assertFalse(viaArchive);
+    }
+
+    function testHorizonDoesNotAffectAnArchive() public {
+        _cacheIds();
+        bytes32 vh = bytes32(uint256(0xfeed));
+        _setBlob(0, vh);
+        bytes32 id = registry.publish(KZG_ID, vh, 0, "ipfs://perm");
+        DataRegistry.Record memory r = registry.recordOf(id);
+        vm.roll(uint256(r.availableUntil) + 1);
+        (bool avail, bool viaBlob,, bool viaArchive) = registry.availabilityOf(id);
+        assertTrue(avail, "an archive keeps it available past the horizon");
+        assertFalse(viaBlob);
+        assertTrue(viaArchive);
+    }
+
     function testSchemeDomain() public pure {
         assertEq(
             BlobLib.schemeDomain("kzg-blob", 1),

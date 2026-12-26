@@ -160,10 +160,18 @@ contract DataRegistry {
         if (!r.exists) return a;
         IDataCommitment scheme = schemeOf[r.schemeId];
 
+        // Blob DA is temporary: past the horizon (4096 epochs * 32 slots) the
+        // blob is pruned, so a blob or proof route no longer means "available".
+        // prawna's BlobGate applies the same check consumer-side with maxAge =
+        // half the retention window; here the horizon is the full window, the
+        // hard stop.
+        bool withinHorizon = block.number <= uint256(r.availableUntil);
+
         if (scheme.isBlobAnchored()) {
-            a.viaBlob = r.blobVersionedHash != bytes32(0) && r.blobVersionedHash == r.commitment;
+            a.viaBlob = withinHorizon && r.blobVersionedHash != bytes32(0)
+                && r.blobVersionedHash == r.commitment;
         } else {
-            a.viaProof = _isProofBound(r);
+            a.viaProof = withinHorizon && _isProofBound(r);
         }
         a.viaArchive = bytes(r.archiveURI).length != 0;
         a.available = a.viaBlob || a.viaProof || a.viaArchive;
