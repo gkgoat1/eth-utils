@@ -88,6 +88,14 @@ contract BlobsTest is Test {
         assertEq(got, 0xc719b512f5231e9a055275e091ae2e8076a226b20859713ffad831cfc7713541);
     }
 
+    /// Cross-repo invariant with prawna's `BlobGate` / `prawna-blob`:
+    /// both sides use 4096 epochs * 32 slots = 131072 blocks for the blob DA
+    /// horizon (they `availableUntil` / `maxAge` the same retention window).
+    function testBlockDaHorizonMatchesPrawna() public pure {
+        assertEq(BlobLib.BLOB_DA_HORIZON_BLOCKS, 131072);
+        assertEq(BlobLib.BLOB_DA_HORIZON_BLOCKS, uint256(4096 * 32));
+    }
+
     function testSchemeDomain() public pure {
         assertEq(
             BlobLib.schemeDomain("kzg-blob", 1),

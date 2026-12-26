@@ -11,6 +11,7 @@ import {
   modExp,
   BLS_MODULUS,
   ROOT_OF_UNITY_4096,
+  BLOB_DA_HORIZON_BLOCKS,
   leafHash,
   nodeHash,
   splitOf,
@@ -39,6 +40,13 @@ describe("canonical digests (pinned cross-language vector)", () => {
       availabilityStatement(sid, hex32(0xaa), hex32(0xbb)),
       "0xc719b512f5231e9a055275e091ae2e8076a226b20859713ffad831cfc7713541",
     );
+  });
+});
+
+describe("cross-repo DA horizon (prawna invariant)", () => {
+  it("is 4096 epochs * 32 slots = 131072 blocks", () => {
+    assert.equal(BLOB_DA_HORIZON_BLOCKS, 131072);
+    assert.equal(BLOB_DA_HORIZON_BLOCKS, 4096 * 32);
   });
 });
 
