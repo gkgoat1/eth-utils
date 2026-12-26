@@ -76,8 +76,14 @@ availabilityStatement 0xc719b512f5231e9a055275e091ae2e8076a226b20859713ffad831cf
 
 EIP-4844 guarantees availability for **4096 epochs (~18 days)**, then blobs are
 pruned. Every record carries `availableUntil` (block hint) and `archiveURI`
-(permanent location, if any). A record past the horizon with no archive and no
-proof-bound attestation is not available.
+(permanent location, if any). `isAvailable` enforces this: **past
+`availableUntil` neither the blob route nor the proof route counts**, so only an
+archive keeps the record available. That is the same hard stop prawna's `BlobGate`
+applies consumer-side with `maxAge = BLOB_DA_HORIZON_BLOCKS / 2`.
+
+**Cross-repo invariant:** `BLOB_DA_HORIZON_BLOCKS == 4096 * 32 == 131072` in
+Solidity, JS and Rust here, matching prawna's `prawna-blob` crate. Each language
+asserts it in a test, so a drift on either side fails its own suite.
 
 ## Tests
 
