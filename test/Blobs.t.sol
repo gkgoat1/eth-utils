@@ -8,6 +8,15 @@ import {DataRegistry, IAttestationHub} from "../src/DataRegistry.sol";
 import {KzgBlobScheme} from "../src/KzgBlobScheme.sol";
 import {MerkleCommitment} from "../src/MerkleCommitment.sol";
 
+/// A proof-bound scheme stub (isBlobAnchored == false) used to prove that
+/// repointing a schemeId cannot flip an existing record's route.
+contract ProofBoundSchemeStub is IDataCommitment {
+    bytes32 private constant _ID = keccak256(abi.encodePacked("mythdao.scheme.stub.v1"));
+    function schemeId() external pure returns (bytes32) { return _ID; }
+    function isBlobAnchored() external pure returns (bool) { return false; }
+    function verifyOpening(bytes32, uint256, bytes32, bytes calldata) external pure returns (bool) { return false; }
+}
+
 /// A hub stub that answers `isAttested` from a set the test controls.
 contract MockHub {
     mapping(bytes32 => mapping(bytes32 => bool)) public attested;
@@ -126,6 +135,30 @@ contract BlobsTest is Test {
         assertTrue(avail, "an archive keeps it available past the horizon");
         assertFalse(viaBlob);
         assertTrue(viaArchive);
+    }
+
+    /// The `setScheme` hazard: an owner can repoint a schemeId at a different
+    /// implementation. The blob-anchored/proof-bound split is frozen into the
+    /// record at publish, so a repointed scheme cannot flip an existing record's
+    /// route (it could still lie in verifyOpening — that is the scheme's own
+    /// trust, not a route flip).
+    function testSetSchemeCannotFlipAnExistingRecordsRoute() public {
+        _cacheIds();
+        bytes32 vh = bytes32(uint256(0xabc));
+        _setBlob(0, vh);
+        bytes32 id = registry.publish(KZG_ID, vh, 0, "");
+
+        // sanity: blob-anchored route is live
+        (bool avail, bool viaBlob,,) = registry.availabilityOf(id);
+        assertTrue(avail && viaBlob);
+
+        // The owner repoints the SAME schemeId at a proof-bound scheme (one that
+        // would say isBlobAnchored() == false), then at a bogus one.
+        registry.setScheme(new ProofBoundSchemeStub());
+        // The record's route is frozen: it is still judged blob-anchored, and the
+        // new scheme never gets consulted for it.
+        (bool avail2, bool viaBlob2, bool viaProof2,) = registry.availabilityOf(id);
+        assertTrue(avail2 && viaBlob2 && !viaProof2, "route frozen at publish");
     }
 
     function testSchemeDomain() public pure {

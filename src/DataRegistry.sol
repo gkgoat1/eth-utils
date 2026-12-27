@@ -47,6 +47,11 @@ contract DataRegistry {
     mapping(bytes32 schemeId => IDataCommitment) public schemeOf;
     /// @notice commitmentId => record.
     mapping(bytes32 commitmentId => Record) private _records;
+    /// @notice Whether the record's scheme was blob-anchored at publish time.
+    ///         Frozen separately (not in `Record`) so the `Record` ABI stays
+    ///         stable for readers, and so a later owner `setScheme` cannot flip
+    ///         how an existing record's availability is judged.
+    mapping(bytes32 commitmentId => bool) private _blobAnchoredAtPublish;
 
     event SchemeSet(bytes32 indexed schemeId, address indexed scheme);
     event HubSet(address indexed hub);
@@ -125,6 +130,7 @@ contract DataRegistry {
             archiveURI: archiveURI,
             exists: true
         });
+        _blobAnchoredAtPublish[id] = scheme.isBlobAnchored();
         emit Published(id, schemeId, commitment, vh, msg.sender, archiveURI);
     }
 
@@ -167,7 +173,9 @@ contract DataRegistry {
         // hard stop.
         bool withinHorizon = block.number <= uint256(r.availableUntil);
 
-        if (scheme.isBlobAnchored()) {
+        // The blob-anchored/proof-bound split is frozen at publish time: a
+        // later owner `setScheme` cannot move an existing record between routes.
+        if (_blobAnchoredAtPublish[commitmentId]) {
             a.viaBlob = withinHorizon && r.blobVersionedHash != bytes32(0)
                 && r.blobVersionedHash == r.commitment;
         } else {
