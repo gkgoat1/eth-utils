@@ -166,11 +166,13 @@ contract DataRegistry is Initializable7201 {
         emit HubSet(address(hub_));
     }
 
-    /// @notice Rotate the authority. Only the current authority may do this
-    ///         (an authority that is `address(0)` can never rotate — the core is
-    ///         immutable, per the SPEC).
+    /// @notice Rotate the authority. Only the current authority may do this.
+    ///         `next == address(0)` is refused, so the gate can never be shut by
+    ///         accident (0 means "nobody", and nothing could rotate it back) —
+    ///         the same guard as the other governance cores.
     function setAuthority(IGovernanceAuthority next) external {
         _checkAuthority();
+        if (address(next) == address(0)) revert ZeroAuthority();
         _l().authority = next;
         emit AuthoritySet(address(next));
     }

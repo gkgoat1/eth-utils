@@ -131,6 +131,11 @@ contract DataRegistryGovernanceTest is Test {
         vm.expectRevert(abi.encodeWithSelector(DataRegistry.NotAuthorized.selector, stranger));
         registry.setAuthority(next);
 
+        // address(0) is refused: the gate can never be shut by accident
+        vm.prank(governor);
+        vm.expectRevert(DataRegistry.ZeroAuthority.selector);
+        registry.setAuthority(IGovernanceAuthority(address(0)));
+
         vm.prank(governor);
         registry.setAuthority(next);
         assertEq(address(registry.authority()), address(next));
