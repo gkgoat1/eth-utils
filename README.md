@@ -62,7 +62,7 @@ availabilityStatement 0xc719b512f5231e9a055275e091ae2e8076a226b20859713ffad831cf
   from the *current* transaction, so a plain tx (no blob) reads 0 and cannot
   claim DA it did not pay for.
 - `DataRegistryCore` — the **governed** form of the registry, for the governance
-  package (`eth/utils/governance`): a `GovernedProxy` core behind a `MultiBeacon`
+  package (`../governance`, same repo): a `GovernedProxy` core behind a `MultiBeacon`
   id `blobvernance.DataRegistry`. No owner; per-proxy config in one ERC-7201
   namespaced slot (`mythdao.core.dataRegistry.v1`), `initialize(hub, authority)`
   atomic with the proxy deploy, and the old `onlyOwner` functions
