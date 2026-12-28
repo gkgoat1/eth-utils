@@ -5,6 +5,7 @@ import {Test} from "forge-std/Test.sol";
 import {BlobLib} from "../src/BlobLib.sol";
 import {IDataCommitment} from "../src/IDataCommitment.sol";
 import {DataRegistry, IAttestationHub} from "../src/DataRegistry.sol";
+import {RegistrySet} from "./RegistrySet.sol";
 import {KzgBlobScheme} from "../src/KzgBlobScheme.sol";
 import {MerkleCommitment} from "../src/MerkleCommitment.sol";
 
@@ -38,7 +39,11 @@ contract BlobsTest is Test {
 
     function setUp() public {
         hub = new MockHub();
-        registry = new DataRegistry(address(this));
+        // G-8: the registry is a core behind a GovernedProxy over the MultiBeacon
+        // id `blobvernance.DataRegistry`; `address(this)` is the test's
+        // governance object (the authority), standing in for the futarchy executor.
+        RegistrySet set = new RegistrySet(address(hub), address(this));
+        registry = set.registry();
         kzg = new KzgBlobScheme();
         merkle = new MerkleCommitment();
         registry.setScheme(kzg);

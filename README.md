@@ -61,21 +61,22 @@ availabilityStatement 0xc719b512f5231e9a055275e091ae2e8076a226b20859713ffad831cf
   (a permanent location was recorded). Publishing reads `blobhash(blobIndex)`
   from the *current* transaction, so a plain tx (no blob) reads 0 and cannot
   claim DA it did not pay for.
-- `DataRegistryCore` — the **governed** form of the registry, for the governance
-  package (`../governance`, same repo): a `GovernedProxy` core behind a `MultiBeacon`
-  id `blobvernance.DataRegistry`. No owner; per-proxy config in one ERC-7201
-  namespaced slot (`mythdao.core.dataRegistry.v1`), `initialize(hub, authority)`
-  atomic with the proxy deploy, and the old `onlyOwner` functions
-  (`setScheme`, `setHub`, plus `setAuthority`) gated by
+
+  **Governance (G-8).** `DataRegistry` is a *core* behind a `GovernedProxy` over
+  the `MultiBeacon` id `blobvernance.DataRegistry` (structure
+  `FutarchyStructure`). No owner: config lives in one ERC-7201 namespaced slot
+  (`mythdao.core.dataRegistry.v1`, slot `0xf96c718b…c34200`), `initialize(hub,
+  authority)` is atomic with the proxy deploy, the implementation is
+  constructor-locked, and the old `onlyOwner` functions (`setScheme`, `setHub`,
+  plus `setAuthority`) are gated by
   `authority.isAuthorized(address(this), msg.sender, msg.sig, msg.data)`
-  instead. Per the governance SPEC, the `authority` must be a *governance object*
-  at initialize — never a bootstrap EOA, because a scheme swap decides who
-  answers `verifyOpening`. `recordOf`'s ABI is byte-identical to `DataRegistry`'s
-  (prawna's `IDataRegistryLike` reads the 8-field `Record`), `publish` stays
-  directly callable (`blobhash` is tx-scoped, so a relayer/committee envelope
-  would read 0), and the publish-time freeze of `isBlobAnchored` survives a
-  scheme repoint through the authority. Not deployed yet: the conversion lands
-  with the governance migration wave (G-8).
+  (fail-closed). Per the governance SPEC the `authority` must be a *governance
+  object* at initialize — never a bootstrap EOA, because `setScheme` decides
+  which contract answers `verifyOpening` (a proof-acceptance swap). `recordOf`'s
+  ABI is unchanged (the 8-field `Record`; prawna's `IDataRegistryLike` reads it),
+  `publish` stays directly callable (`blobhash` is tx-scoped, so a
+  relayer/committee envelope would read 0), and the publish-time freeze of
+  `isBlobAnchored` survives a scheme repoint through the authority.
 - `BlobLib` — EIP-4844 constants (`FIELD_ELEMENTS_PER_BLOB = 4096`,
   `BYTES_PER_BLOB = 131072`, `BLS_MODULUS`), the 4096th root of unity, the
   canonical digests, `versionedHash`, `modExp` (via precompile 0x05) and

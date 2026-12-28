@@ -4,6 +4,7 @@ pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
 import {BlobLib} from "../src/BlobLib.sol";
 import {DataRegistry} from "../src/DataRegistry.sol";
+import {RegistrySet} from "./RegistrySet.sol";
 import {KzgBlobScheme} from "../src/KzgBlobScheme.sol";
 import {IDataCommitment} from "../src/IDataCommitment.sol";
 
@@ -66,7 +67,7 @@ contract DataRegistryLikeIntegrationTest is Test {
     bytes32 proofBoundId;
 
     function setUp() public {
-        registry = new DataRegistry(address(this));
+        registry = (new RegistrySet(address(0), address(this))).registry();
         kzg = new KzgBlobScheme();
         merkleStub = new BlobSchemeStub();
         registry.setScheme(kzg);
@@ -189,7 +190,7 @@ contract FlatTupleMismatchTest is Test {
     bytes32 id;
 
     function setUp() public {
-        registry = new DataRegistry(address(this));
+        registry = (new RegistrySet(address(0), address(this))).registry();
         kzg = new KzgBlobScheme();
         registry.setScheme(kzg);
         bytes32 vh = bytes32(uint256(0xabc));
